@@ -8,3 +8,4 @@ training/runs/
 training/data-local.yaml
 training/eduardo-heads.npz
 *.apk
+!app/DARTMobileICT.apk

@@ -6,7 +6,7 @@ DART counts bolts, nuts and washers in a tray, checks their outlines for visible
 
 | Folder | What it contains |
 |---|---|
-| [app/](app/) | Editable MIT App Inventor source in DARTMobileICT.aia. build_app.py recreates that file from the saved Designer and Blocks settings. The built Android installer is app/DARTMobileICT.apk in the local folder. The APK is excluded from Git. |
+| [app/](app/) | Editable MIT App Inventor source in DARTMobileICT.aia. build_app.py recreates that file from the saved Designer and Blocks settings. The [built Android installer](app/DARTMobileICT.apk) is available in this folder and in GitHub. |
 | [server/api/](server/api/) | dart.py receives the uploaded image, calls the appropriate analysis and formats the reply as text. |
 | [server/backend/](server/backend/) | runtime_models.py runs YOLO and DINOv2. tray_input.py prepares regular trays. inspection.py counts each detection. edges.py and washers.py check visible outlines. |
 | [server/backend/models/](server/backend/models/) | Saved ONNX networks in numbered pieces, their checksums and heads.npz, the Eduardo-trained part classifier. |
@@ -24,7 +24,7 @@ The production address is https://dart-mobile-ict.vercel.app. Open the address f
 
 1. Open [DARTMobileICT in MIT App Inventor](https://ai2a.appinventor.mit.edu/#18221892). To set it up on another account, import [DARTMobileICT.aia](app/DARTMobileICT.aia) from your computer.
 2. In **Blocks**, inspect Tray.Click and Single.Click. They set the same HTTPS address with different modes, send the selected image using Web.PostFile, and show a status while waiting. Web.GotText displays the text result. The timeout and error blocks restore the buttons and report the problem.
-3. Install the local app/DARTMobileICT.apk on Android, or rebuild with **Build → Android App (.apk)**. The installed app uses internet access and does not require Companion to run.
+3. Install [DARTMobileICT.apk](app/DARTMobileICT.apk) on Android, or rebuild with **Build → Android App (.apk)**. The installed app uses internet access and does not require Companion to run.
 
 ## Test the app
 
