@@ -1,0 +1,6 @@
+﻿grid,original_boxes,boxes,unmatched_boxes,correct_class,hits,missed_damage,false_flags,unclear,bolt,nut,washer
+1,10,100,0,97,0,0,0,0,34,36,30
+2,7,100,0,100,10,0,0,0,100,0,0
+3,24,100,0,100,10,0,0,0,0,100,0
+4,4,100,0,92,10,0,0,0,0,8,92
+5,8,100,0,98,20,0,0,0,40,37,23

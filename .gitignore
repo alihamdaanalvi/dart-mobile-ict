@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.vercel/
+.env*
+training/eduardo-images/
+training/runs/
+training/data-local.yaml
+training/eduardo-heads.npz
+*.apk

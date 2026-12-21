@@ -1,0 +1,13 @@
+id,actual,predicted,correct
+T08,bolt,bolt,1
+T10,bolt,bolt,1
+T07,bolt,bolt,1
+T05,bolt,bolt,1
+T25,nut,nut,1
+T18,nut,nut,1
+T23,nut,nut,1
+T19,nut,nut,1
+T40,washer,washer,1
+T45,washer,washer,1
+T39,washer,washer,1
+T47,washer,washer,1

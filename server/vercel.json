@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/dart.py": {"includeFiles":"backend/**", "maxDuration":120}
+  },
+  "rewrites": [
+    {"source":"/tray","destination":"/api/dart?mode=tray"},
+    {"source":"/photo","destination":"/api/dart?mode=photo"}
+  ]
+}

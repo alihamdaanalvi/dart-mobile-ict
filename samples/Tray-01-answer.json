@@ -1,0 +1,76 @@
+{
+  "case": "matched",
+  "expected": {
+    "bolt": 2,
+    "nut": 2,
+    "washer": 2
+  },
+  "truth": [
+    {
+      "label": "nut",
+      "file": "blnw-images-224/nut/RB06S_14.png",
+      "box": [
+        51,
+        46,
+        230,
+        216
+      ],
+      "damaged": false
+    },
+    {
+      "label": "nut",
+      "file": "blnw-images-224/nut/RB06J_4.png",
+      "box": [
+        317,
+        40,
+        509,
+        234
+      ],
+      "damaged": false
+    },
+    {
+      "label": "washer",
+      "file": "blnw-images-224/washer/W0_02_0000_0300_0000_4.png",
+      "box": [
+        643,
+        53,
+        772,
+        209
+      ],
+      "damaged": false
+    },
+    {
+      "label": "bolt",
+      "file": "blnw-images-224/bolt/SCB3-4_5.png",
+      "box": [
+        29,
+        334,
+        231,
+        516
+      ],
+      "damaged": false
+    },
+    {
+      "label": "washer",
+      "file": "blnw-images-224/washer/W0_09_0000_0140_0000_5.png",
+      "box": [
+        327,
+        313,
+        491,
+        509
+      ],
+      "damaged": false
+    },
+    {
+      "label": "bolt",
+      "file": "blnw-images-224/bolt/SCB3-8_5.png",
+      "box": [
+        635,
+        365,
+        791,
+        496
+      ],
+      "damaged": false
+    }
+  ]
+}
