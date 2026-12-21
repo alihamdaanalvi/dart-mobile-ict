@@ -16,13 +16,13 @@ DART counts bolts, nuts and washers in a tray, checks their outlines for visible
 
 ## GitHub and Vercel
 
-The GitHub repository contains this project folder. In Vercel, the **Root Directory is server** and the framework preset is **Other**. That makes Vercel build the API, dependencies and saved weights. The Android source, training material and demo pictures stay available in GitHub outside the deployed root.
+The [private GitHub repository](https://github.com/alihamdaanalvi/dart-mobile-ict) contains this project folder and is connected to [the Vercel project](https://vercel.com/alihamdaanalvi-7557s-projects/dart-mobile-ict). In Vercel, the **Root Directory is server** and the framework preset is **Other**. That makes Vercel build the API, dependencies and saved weights. The Android source, training material and demo pictures stay available in GitHub outside the deployed root.
 
-The expected production address is https://dart-mobile-ict.vercel.app. Open the address followed by /api/dart to check that the service is reachable. Both buttons send a POST to that address with mode=tray or mode=photo. A browser GET just checks the endpoint. Testing an actual image requires a POST.
+The production address is https://dart-mobile-ict.vercel.app. Open the address followed by /api/dart to check that the service is reachable. Both buttons send a POST to that address with mode=tray or mode=photo. A browser GET just checks the endpoint. Testing an actual image requires a POST.
 
 ## MIT App Inventor
 
-1. In **Projects → Import project (.aia) from my computer**, import [DARTMobileICT.aia](app/DARTMobileICT.aia).
+1. Open [DARTMobileICT in MIT App Inventor](https://ai2a.appinventor.mit.edu/#18221892). To set it up on another account, import [DARTMobileICT.aia](app/DARTMobileICT.aia) from your computer.
 2. In **Blocks**, inspect Tray.Click and Single.Click. They set the same HTTPS address with different modes, send the selected image using Web.PostFile, and show a status while waiting. Web.GotText displays the text result. The timeout and error blocks restore the buttons and report the problem.
 3. Use **Build → Android App (.apk)** to install it on Android. The installed app uses internet access and does not require Companion to run.
 
@@ -46,4 +46,4 @@ For a local test with Python 3.12, install server/requirements.txt and run `pyth
 
 ## Data sources
 
-The tray detector was trained on scenes assembled from [Nair's Kaggle mechanical parts renders](https://www.kaggle.com/datasets/manikantanrnair/images-of-mechanical-parts-boltnut-washerpin). The single-photo classifier uses [Eduardo Sardinha's Fasteners dataset](https://www.kaggle.com/datasets/eduardosardinha/fasteners?select=fixadores) on top of the fixed [DINOv2 encoder](https://github.com/facebookresearch/dinov2). The single bolt sample is T08 from the Eduardo holdout, credited in training/eduardo-split.csv. The app reports visible flags for trays. Single-photo mode predicts the type.
+The tray detector was trained on scenes assembled from [Nair's Kaggle mechanical parts renders](https://www.kaggle.com/datasets/manikantanrnair/images-of-mechanical-parts-boltnut-washerpin). The single-photo classifier uses [Eduardo Sardinha's Fasteners dataset](https://www.kaggle.com/datasets/eduardosardinha/fasteners?select=fixadores) on top of the fixed [DINOv2 encoder](https://github.com/facebookresearch/dinov2). The single bolt sample is T08 from the Eduardo holdout, credited in training/eduardo-split.csv. The live Vercel API was tested with all three samples above. The app reports visible flags for trays. Single-photo mode predicts the type.

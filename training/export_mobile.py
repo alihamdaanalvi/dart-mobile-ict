@@ -1,26 +1,27 @@
-import sys
+"""Recover the server's ONNX files for local inspection."""
+import argparse
+from hashlib import sha256
 from pathlib import Path
-import torch, copy
-from ultralytics import YOLO
-sys.path.insert(0,'DART')
-from real.photo import encoder,features
-target=Path('DART-work/mobile_weights')
-target.mkdir(exist_ok=True)
-torch.set_num_threads(3)
-model=YOLO("DART/models/parts.pt").model.float().eval().fuse()
-head=model.model[-1]
-print(model.names)
-head.export=True
-head.format='onnx'
-head.dynamic=False
-x=torch.zeros((1,3,320,320))
-with torch.no_grad():
- print(model(x).shape)
-torch.onnx.export(model,x,target/'tray.onnx',input_names=['image'],output_names=['boxes'],opset_version=17,dynamo=False)
-class Photo(torch.nn.Module):
- def forward(self,x):
-    return features(x).mean(0)
-encoder()
-x=torch.zeros(2,3,224,224)
-torch.onnx.export(Photo(),x,target/'photo.onnx',input_names=['image'],output_names=['embedding'],opset_version=17,dynamo=False)
-for fn in target.glob('*.onnx'):print(fn,fn.stat().st_size)
+
+ROOT = Path(__file__).resolve().parents[1]
+MODELS = ROOT / "server" / "backend" / "models"
+
+
+def unpack_onnx(name, destination):
+    pieces = sorted(MODELS.glob(name + ".[0-9][0-9][0-9]"))
+    data = b"".join(piece.read_bytes() for piece in pieces)
+    expected = (MODELS / (name + ".sha256")).read_text().strip()
+    if sha256(data).hexdigest() != expected:
+        raise ValueError(f"Missing or modified model pieces for {name}")
+    path = destination / (name + ".onnx")
+    path.write_bytes(data)
+    print(path)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("destination", type=Path)
+    args = parser.parse_args()
+    args.destination.mkdir(parents=True, exist_ok=True)
+    for name in ("tray", "photo"):
+        unpack_onnx(name, args.destination)

@@ -94,7 +94,6 @@ The two modes learn in different ways. For a tray, the job is to find and name s
 | Training script | [DART/training/train.py](training/train.py). Look for `YOLO("yolov8n.pt")` and `model.train(...)`. |
 | Input settings | [data.yaml](training/data/data.yaml) |
 | Saved training output | [best.pt](training/best.pt) |
-| Saved detector in the original project | [DART/models/parts.pt](../DART/models/parts.pt) |
 | Hosted model format | `tray.onnx`. The server copy stores it as numbered pieces beginning with [tray.000](server/backend/models/tray.000). |
 
 ### Single-photo mode · DINOv2 describes the picture
@@ -108,7 +107,7 @@ Training   labeled pictures → DINOv2 descriptions → fit classifier → save 
 App use    new picture      → DINOv2 description  → use heads.npz  → part name
 ```
 
-The revised single-photo classifier is in the local Mobile Core copy. The revised app calls the endpoint described in the README.
+The single-photo classifier in this folder is also deployed on the Vercel endpoint described in the README.
 
 ### Which code names the parts in a tray?
 
@@ -152,7 +151,7 @@ This covers the files worth opening for the two-dataset version. In everyday use
 |---|---|
 | [yolov8n.pt](training/yolov8n.pt) | The pretrained YOLO model used as the starting point. |
 | [best.pt](training/best.pt) and `parts.pt` in the earlier project | The trained checkpoint chosen using validation. These two files contain the same saved detector. |
-| [export_mobile.py](training/export_mobile.py) | The script that exports the trained YOLO detector and the fixed DINOv2 encoder into ONNX files. |
+| [export_mobile.py](training/export_mobile.py) | Reassembles the exported YOLO and DINOv2 ONNX files from the server’s numbered pieces and checks their hashes. |
 | `tray.onnx` | The trained YOLO detector in the format used by the server. It produces boxes and part scores. |
 | `photo.onnx` | The DINOv2 encoder in the server format. It turns a single photo into feature numbers. This is the other ONNX file needed by the two-mode app. |
 | [heads.npz](server/backend/models/heads.npz) | The fitted Eduardo classifier's feature averages, weights and starting scores. These turn the DINOv2 features into three part scores. |
