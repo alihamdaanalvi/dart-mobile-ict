@@ -6,7 +6,7 @@ DART counts bolts, nuts and washers in a tray, checks their outlines for visible
 
 | Folder | What it contains |
 |---|---|
-| [app/](app/) | Editable MIT App Inventor source in DARTMobileICT.aia. build_app.py recreates that file from the saved Designer and Blocks settings. An Android APK is built from the AIA in MIT App Inventor. |
+| [app/](app/) | Editable MIT App Inventor source in DARTMobileICT.aia. build_app.py recreates that file from the saved Designer and Blocks settings. The built Android installer is app/DARTMobileICT.apk in the local folder. The APK is excluded from Git. |
 | [server/api/](server/api/) | dart.py receives the uploaded image, calls the appropriate analysis and formats the reply as text. |
 | [server/backend/](server/backend/) | runtime_models.py runs YOLO and DINOv2. tray_input.py prepares regular trays. inspection.py counts each detection. edges.py and washers.py check visible outlines. |
 | [server/backend/models/](server/backend/models/) | Saved ONNX networks in numbered pieces, their checksums and heads.npz, the Eduardo-trained part classifier. |
@@ -24,7 +24,7 @@ The production address is https://dart-mobile-ict.vercel.app. Open the address f
 
 1. Open [DARTMobileICT in MIT App Inventor](https://ai2a.appinventor.mit.edu/#18221892). To set it up on another account, import [DARTMobileICT.aia](app/DARTMobileICT.aia) from your computer.
 2. In **Blocks**, inspect Tray.Click and Single.Click. They set the same HTTPS address with different modes, send the selected image using Web.PostFile, and show a status while waiting. Web.GotText displays the text result. The timeout and error blocks restore the buttons and report the problem.
-3. Use **Build → Android App (.apk)** to install it on Android. The installed app uses internet access and does not require Companion to run.
+3. Install the local app/DARTMobileICT.apk on Android, or rebuild with **Build → Android App (.apk)**. The installed app uses internet access and does not require Companion to run.
 
 ## Test the app
 
@@ -46,4 +46,4 @@ For a local test with Python 3.12, install server/requirements.txt and run `pyth
 
 ## Data sources
 
-The tray detector was trained on scenes assembled from [Nair's Kaggle mechanical parts renders](https://www.kaggle.com/datasets/manikantanrnair/images-of-mechanical-parts-boltnut-washerpin). The single-photo classifier uses [Eduardo Sardinha's Fasteners dataset](https://www.kaggle.com/datasets/eduardosardinha/fasteners?select=fixadores) on top of the fixed [DINOv2 encoder](https://github.com/facebookresearch/dinov2). The single bolt sample is T08 from the Eduardo holdout, credited in training/eduardo-split.csv. The live Vercel API was tested with all three samples above. The app reports visible flags for trays. Single-photo mode predicts the type.
+The tray detector was trained on scenes assembled from [Nair's Kaggle mechanical parts renders](https://www.kaggle.com/datasets/manikantanrnair/images-of-mechanical-parts-boltnut-washerpin). The single-photo classifier uses [Eduardo Sardinha's Fasteners dataset](https://www.kaggle.com/datasets/eduardosardinha/fasteners?select=fixadores) on top of the fixed [DINOv2 encoder](https://github.com/facebookresearch/dinov2). The single bolt sample is T08 from the Eduardo holdout, credited in training/eduardo-split.csv. The local and live Vercel APIs returned the expected result on all three samples above. MIT App Inventor built the Android installer. The APK contains both production URLs. An Android device test remains to be done. The app reports visible flags for trays. Single-photo mode predicts the type.
